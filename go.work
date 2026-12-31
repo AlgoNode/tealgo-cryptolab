@@ -1,0 +1,10 @@
+// The modules of this repository use each other as they are here.
+go 1.27.0
+
+use (
+	.
+	./cmd/clwallet
+	./ledger
+	./wallet
+	./wallet/ledger
+)

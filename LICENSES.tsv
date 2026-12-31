@@ -1,0 +1,188 @@
+# The license of every file and of every linked Go module: pattern, license,
+# file with its text. A star stays within one directory.
+LICENSES.tsv	MIT	LICENSE
+README.md	MIT	LICENSE
+AGENTS.md	MIT	LICENSE
+CHANGELOG.md	MIT	LICENSE
+check.sh	MIT	LICENSE
+go.work	MIT	LICENSE
+.gitignore	MIT	LICENSE
+.gitattributes	MIT	LICENSE
+LICENSE	MIT	LICENSE
+go.mod	MIT	LICENSE
+packages.tsv	MIT	LICENSE
+licenses_test.go	MIT	LICENSE
+internal/nofallback/nofallback.go	MIT	LICENSE
+broken.sh	MIT	LICENSE
+docs/CRYPTOLAB.md	MIT	LICENSE
+docs/LOTTERY.md	MIT	LICENSE
+chaintree/chaintree.go	MIT	LICENSE
+commitment.go	MIT	LICENSE
+commitment/commitment.go	MIT	LICENSE
+copies.sh	MIT	LICENSE
+draw.go	MIT	LICENSE
+draw_test.go	MIT	LICENSE
+embed.go	MIT	LICENSE
+field31/field31.go	MIT	LICENSE
+hashchain.go	MIT	LICENSE
+hashchain/hashchain.go	MIT	LICENSE
+hashsig/hashsig.go	MIT	LICENSE
+hybrid.go	MIT	LICENSE
+hybrid/hybrid.go	MIT	LICENSE
+hybrid_test.go	MIT	LICENSE
+internal/enrollment/keys.go	MIT	LICENSE
+ivrf/ivrf.go	MIT	LICENSE
+kdf/kdf.go	MIT	LICENSE
+lms.go	MIT	LICENSE
+log.go	MIT	LICENSE
+log_test.go	MIT	LICENSE
+lottery/lottery.go	MIT	LICENSE
+merkle/merkle.go	MIT	LICENSE
+mutants.sh	MIT	LICENSE
+polynomial.go	MIT	LICENSE
+polynomial/polynomial.go	MIT	LICENSE
+polynomial_test.go	MIT	LICENSE
+pqauth/pqauth.go	MIT	LICENSE
+primitives_test.go	MIT	LICENSE
+reedsolomon.go	MIT	LICENSE
+reedsolomon/reedsolomon.go	MIT	LICENSE
+sampler.go	MIT	LICENSE
+sampler/sampler.go	MIT	LICENSE
+sortedset/sortedset.go	MIT	LICENSE
+testdata/library/chaintree.go	MIT	LICENSE
+testdata/library/commitment.go	MIT	LICENSE
+testdata/library/field31.go	MIT	LICENSE
+testdata/library/hashchain.go	MIT	LICENSE
+testdata/library/hashsig.go	MIT	LICENSE
+testdata/library/hybrid.go	MIT	LICENSE
+testdata/library/ivrf.go	MIT	LICENSE
+testdata/library/kdf.go	MIT	LICENSE
+testdata/library/lottery.go	MIT	LICENSE
+testdata/library/merkle.go	MIT	LICENSE
+testdata/library/polynomial.go	MIT	LICENSE
+testdata/library/pqauth.go	MIT	LICENSE
+testdata/library/reedsolomon.go	MIT	LICENSE
+testdata/library/sampler.go	MIT	LICENSE
+testdata/library/sortedset.go	MIT	LICENSE
+testdata/library/transparency.go	MIT	LICENSE
+transparency/transparency.go	MIT	LICENSE
+tree.go	MIT	LICENSE
+tree_test.go	MIT	LICENSE
+wallet/README.md	MIT	LICENSE
+wallet/example_test.go	MIT	LICENSE
+wallet/fees.go	MIT	LICENSE
+wallet/go.mod	MIT	LICENSE
+wallet/go.sum	MIT	LICENSE
+wallet/ledger/go.mod	MIT	LICENSE
+wallet/ledger/go.sum	MIT	LICENSE
+wallet/ledger/payment_test.go	MIT	LICENSE
+wallet/payment.go	MIT	LICENSE
+wallet/relay.go	MIT	LICENSE
+wallet/relay_test.go	MIT	LICENSE
+wallet/sign.go	MIT	LICENSE
+wallet/testdata/relay.go	MIT	LICENSE
+wallet/wallet.go	MIT	LICENSE
+wallet/wallet_test.go	MIT	LICENSE
+examples/testdata/lottery.go	MIT	LICENSE
+examples/templates.go	MIT	LICENSE
+examples/testdata/action.go	MIT	LICENSE
+examples/testdata/algebra.go	MIT	LICENSE
+examples/testdata/auditlog.go	MIT	LICENSE
+examples/testdata/checkpoint.go	MIT	LICENSE
+examples/testdata/derive.go	MIT	LICENSE
+examples/testdata/draws.go	MIT	LICENSE
+examples/testdata/erasure.go	MIT	LICENSE
+examples/testdata/gap.go	MIT	LICENSE
+examples/testdata/hybrid.go	MIT	LICENSE
+examples/testdata/joint.go	MIT	LICENSE
+examples/testdata/lms.go	MIT	LICENSE
+examples/testdata/member.go	MIT	LICENSE
+examples/testdata/opening.go	MIT	LICENSE
+examples/testdata/pay44.go	MIT	LICENSE
+examples/testdata/pay65.go	MIT	LICENSE
+examples/testdata/quorum.go	MIT	LICENSE
+examples/testdata/sample.go	MIT	LICENSE
+examples/testdata/set.go	MIT	LICENSE
+examples/testdata/table.go	MIT	LICENSE
+cmd/clwallet/README.md	MIT	LICENSE
+cmd/clwallet/camera.go	MIT	LICENSE
+cmd/clwallet/companion/companion.go	MIT	LICENSE
+cmd/clwallet/display.go	MIT	LICENSE
+cmd/clwallet/go.mod	MIT	LICENSE
+cmd/clwallet/go.sum	MIT	LICENSE
+cmd/clwallet/internal/portable/keys.go	MIT	LICENSE
+cmd/clwallet/internal/portable/qr.go	MIT	LICENSE
+cmd/clwallet/keys.go	MIT	LICENSE
+cmd/clwallet/local/local.go	MIT	LICENSE
+cmd/clwallet/main.go	MIT	LICENSE
+cmd/clwallet/main_test.go	MIT	LICENSE
+cmd/clwallet/mobile_test.go	MIT	LICENSE
+cmd/clwallet/qr.go	MIT	LICENSE
+cmd/clwallet/session.go	MIT	LICENSE
+cmd/clwallet/tui.go	MIT	LICENSE
+cmd/clwallet/tui_test.go	MIT	LICENSE
+mobile/android/.gitignore	MIT	LICENSE
+mobile/android/Apache-2.0.txt	Apache-2.0	mobile/android/Apache-2.0.txt
+mobile/android/README.md	MIT	LICENSE
+mobile/android/build.gradle	MIT	LICENSE
+mobile/android/build.sh	MIT	LICENSE
+mobile/android/gradle.properties	MIT	LICENSE
+mobile/android/settings.gradle	MIT	LICENSE
+mobile/android/src/main/AndroidManifest.xml	MIT	LICENSE
+mobile/android/src/main/java/io/algonode/cryptolab/MainActivity.java	MIT	LICENSE
+mobile/android/src/main/java/io/algonode/cryptolab/Page.java	MIT	LICENSE
+mobile/android/src/main/java/io/algonode/cryptolab/ScannerView.java	MIT	LICENSE
+mobile/android/src/main/res/drawable/mark.xml	MIT	LICENSE
+mobile/android/src/main/res/values/styles.xml	MIT	LICENSE
+mobile/android/src/main/res/xml/data_rules.xml	MIT	LICENSE
+mobile/android/src/test/java/io/algonode/cryptolab/MainActivityTest.java	MIT	LICENSE
+ledger/go.mod	MIT	LICENSE
+ledger/go.sum	MIT	LICENSE
+ledger/support_test.go	MIT	LICENSE
+ledger/cryptolab_test.go	MIT	LICENSE
+ledger/cryptolab_extra_test.go	MIT	LICENSE
+ledger/cryptolab_pay_test.go	MIT	LICENSE
+ledger/library_test.go	MIT	LICENSE
+ledger/lottery_test.go	MIT	LICENSE
+ledger/testdata/lms.txt	MIT	LICENSE
+ledger/more_test.go	MIT	LICENSE
+go filippo.io/age	BSD-3-Clause	-
+go filippo.io/edwards25519	BSD-3-Clause	-
+go filippo.io/hpke	BSD-3-Clause	-
+go github.com/makiuchi-d/gozxing	MIT	-
+go github.com/gdamore/encoding	Apache-2.0	-
+go github.com/gdamore/tcell/v2	Apache-2.0	-
+go github.com/lucasb-eyer/go-colorful	MIT	-
+go github.com/mattn/go-runewidth	MIT	-
+go github.com/rivo/tview	MIT	-
+go github.com/rivo/uniseg	MIT	-
+go github.com/algorand/go-algorand-sdk/v2	MIT	-
+go github.com/algorand/avm-abi	MIT	-
+go github.com/algorand/falcon	MIT, named in its sources	-
+go github.com/algorand/go-codec/codec	MIT	-
+go github.com/google/go-querystring	BSD-3-Clause	-
+go golang.org/x/crypto	BSD-3-Clause	-
+go golang.org/x/mobile	BSD-3-Clause	-
+go golang.org/x/mod	BSD-3-Clause	-
+go golang.org/x/sync	BSD-3-Clause	-
+go golang.org/x/tools	BSD-3-Clause	-
+go golang.org/x/sys	BSD-3-Clause	-
+go golang.org/x/term	BSD-3-Clause	-
+go golang.org/x/xerrors	BSD-3-Clause	-
+go golang.org/x/text	BSD-3-Clause	-
+chaintree/README.md	MIT	LICENSE
+commitment/README.md	MIT	LICENSE
+field31/README.md	MIT	LICENSE
+hashchain/README.md	MIT	LICENSE
+hashsig/README.md	MIT	LICENSE
+hybrid/README.md	MIT	LICENSE
+ivrf/README.md	MIT	LICENSE
+kdf/README.md	MIT	LICENSE
+lottery/README.md	MIT	LICENSE
+merkle/README.md	MIT	LICENSE
+polynomial/README.md	MIT	LICENSE
+pqauth/README.md	MIT	LICENSE
+reedsolomon/README.md	MIT	LICENSE
+sampler/README.md	MIT	LICENSE
+sortedset/README.md	MIT	LICENSE
+transparency/README.md	MIT	LICENSE

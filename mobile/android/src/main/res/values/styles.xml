@@ -1,0 +1,13 @@
+<resources>
+    <string name="playing">Frame %1$d of %2$d   ·   Playing</string>
+    <string name="paused">Frame %1$d of %2$d   ·   Paused</string>
+    <style name="CompanionTheme" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#68E2C7</item>
+        <item name="colorOnPrimary">#00382E</item>
+        <item name="colorSurface">#152536</item>
+        <item name="android:windowBackground">#0B1420</item>
+        <item name="android:navigationBarColor">#0B1420</item>
+        <item name="android:statusBarColor">#0B1420</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+</resources>

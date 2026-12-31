@@ -1,0 +1,17 @@
+# Contract	Examples	Go reference	Vectors or ledger tests
+chaintree	draws	tree.go	tree_test.go
+commitment	opening	commitment.go	primitives_test.go
+field31	algebra	math/big	ledger/cryptolab_test.go
+hashchain	checkpoint	hashchain.go	primitives_test.go
+hashsig	lms	lms.go	ledger/testdata/lms.txt
+hybrid	joint	hybrid.go	hybrid_test.go
+ivrf	table	tree.go	tree_test.go
+kdf	derive	crypto/hmac,crypto/hkdf	ledger/cryptolab_test.go
+lottery	lottery	draw.go	draw_test.go
+merkle	member	tree.go	tree_test.go
+polynomial	algebra	polynomial.go	polynomial_test.go
+pqauth	action,pay44,pay65,hybrid,quorum	wallet/wallet.go	ledger/cryptolab_pay_test.go
+reedsolomon	erasure	reedsolomon.go	primitives_test.go
+sampler	sample	sampler.go	primitives_test.go
+sortedset	set,gap	tree.go	tree_test.go
+transparency	auditlog	log.go	log_test.go
