@@ -23,7 +23,7 @@ The [guide](docs/CRYPTOLAB.md) has every function, the formats, the limits, the 
 
 ## Use a package
 
-You need the [compiler](https://github.com/AlgoNode/tealgo) 0.9.0 or newer, git and access to this repository. Run these commands in a new directory. Leave the first line out if the directory has a `go.mod`.
+You need the [compiler](https://github.com/AlgoNode/tealgo) 0.9.0 or newer and git. Run these commands in a new directory. Leave the first line out if the directory has a `go.mod`.
 
 ```sh
 echo 'module example.com/shop' >go.mod
@@ -78,7 +78,6 @@ tealgo build -avm 13 -o out members.go
 You need Go 1.27. The tests take the compiler as a Go module in the version that [wallet/go.mod](wallet/go.mod) names.
 
 ```sh
-export GOPRIVATE='github.com/AlgoNode/*'    # as long as you need a login for the repositories
 ./check.sh packages                         # no node
 ./check.sh ledger                           # on a private node, about 200 MB to download once
 ```
