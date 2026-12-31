@@ -335,11 +335,11 @@ Recover data from a systematic eight-symbol code. Authenticate four distinct sym
 | Place | What is there | Promise |
 |---|---|---|
 | `tealgo/<package>` | The [standard library](https://tealgo.dev/docs/stdlib/), inside the compiler | Each change is in the changelog of TealGo |
-| `tealgo.dev/x/<package>` | Curated packages: rewards, beacon, upgrade, claims and ratelimit. We tested them, nobody audited them. Their repository `tealgo-x` is not public yet | None of TealGo |
+| `tealgo.dev/x/<package>` | Curated packages: rewards, beacon, upgrade, claims and ratelimit. We tested them, nobody audited them | None of TealGo |
 | `tealgo.dev/x/exp/<package>` | Experiments that are no cryptography, in the folder `exp` of the same repository | None, unaudited |
 | CryptoLab, this page | Cryptography, the wallet and its app | None, unaudited |
 
-The economics packages have moved from CryptoLab to `x/exp`: matching, netting, rewards, quota, contingent, reserves and fairshare. The studies of four-choice governance and of crowdfunding moved with them. Their source goes to the repository `tealgo-x`, which is not public yet. The guides are public, starting with [fractional matching](https://tealgo.dev/docs/x/exp/matching/). An import of an old path such as `cryptolab/quota` fails with a text that names the new one. A copy that you already have in your module keeps working.
+The economics packages have moved from CryptoLab to `x/exp`: matching, netting, rewards, quota, contingent, reserves and fairshare. The studies of four-choice governance and of crowdfunding moved with them. Their source is in the repository [tealgo-x](https://github.com/AlgoNode/tealgo-x). The guides are public, starting with [fractional matching](https://tealgo.dev/docs/x/exp/matching/). An import of an old path such as `cryptolab/quota` fails with a text that names the new one. A copy that you already have in your module keeps working.
 
 ## Go CryptoLab API
 

@@ -65,7 +65,7 @@ tealgo build -avm 14 -o out members.go
 
 - `tealgo get` copies the package, the packages that it needs and the license into the directory `_tealgo` and writes the version and a digest to `tealgo.sum`. Commit both. [All about it](https://tealgo.dev/docs/build/#packages-of-other-repositories).
 - From a clone: `tealgo get -from github.com/AlgoNode/tealgo-cryptolab=DIRECTORY github.com/AlgoNode/tealgo-cryptolab/merkle@v0.1.0`. It reads the tags of the clone, not files without a commit.
-- Each package has a [complete example](examples/testdata). It builds in your module as it is, once you have the packages that it imports.
+- Each package has a [complete example](examples/testdata). It builds in your module as it is, once you have the packages that it imports. The four [signature programs](docs/CRYPTOLAB.md#payment-logicsigs) pay44, pay65, quorum and hybrid also need values such as the key of the owner, `-D OWNER=0x…`.
 - A package does not know who calls it and where a root or key comes from. That is left to your contract.
 
 ## Go helpers and wallet
