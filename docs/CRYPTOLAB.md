@@ -1,5 +1,7 @@
 # TealGo CryptoLab on AVM 14
 
+**MainNet and TestNet run AVM 13 today.** Eleven of the packages build for it too, at a [higher cost](#avm-13). The other five need AVM 14. Figures on this page without a version are for AVM 14.
+
 **Experimental and unaudited.** These 16 on-chain packages are outside the [TealGo 0.9 standard library](https://tealgo.dev/docs/stdlib/), and the compiler does not have them. Each is one folder of this repository. Their APIs and behavior can change. They have no production approval.
 
 ## Package index
@@ -9,7 +11,7 @@
 - **Keys and signatures** · [hashsig](#hashsig) · [hybrid](#hybrid) · [kdf](#kdf) · [pqauth](#pqauth)
 - **Arithmetic and recovery** · [field31](#field31) · [polynomial](#polynomial) · [reedsolomon](#reedsolomon)
 
-[Use a package](#use-a-package) · [Go API](#go-cryptolab-api) · [Where a package lives](#where-a-package-lives) · [Internal key checks](#internal-key-checks) · [Measured costs](#reproduce-the-measurements) · [Additional measurements](#additional-avm-14-measurements) · [Standard library](https://tealgo.dev/docs/stdlib/#package-index)
+[Use a package](#use-a-package) · [Go API](#go-cryptolab-api) · [Where a package lives](#where-a-package-lives) · [Internal key checks](#internal-key-checks) · [Measured costs](#reproduce-the-measurements) · [Costs on AVM 13](#avm-13) · [Additional measurements](#additional-avm-14-measurements) · [Standard library](https://tealgo.dev/docs/stdlib/#package-index)
 
 Choose an import below. Keep trusted roots, keys and counters in your application. A successful check alone cannot establish who supplied an input. [Examples and test vectors](#coverage-and-sources) explain the assumptions.
 
@@ -42,8 +44,10 @@ func Clear() bool { return true }
 ```
 
 ```sh
-tealgo build -avm 14 -o out members.go
+tealgo build -avm 13 -o out members.go
 ```
+
+A call costs at most 530 units on AVM 13 and 372 on AVM 14. With the depth 12, 16 or 20 it is 734, 937 or 1,119 on AVM 13, more than the 700 of one call. Then write `EnsureBudget(1_200, GroupCredit)` before the check, and the caller pays one more minimum fee. That needs `//tealgo:method` in place of `readonly`. [Costs of other packages](#avm-13).
 
 The caller supplies the root in this example. For authorization, compare against a trusted root stored by the application.
 
@@ -101,7 +105,7 @@ Context and salt are 32 bytes each. The value is at most 1,024 bytes.
 
 Prove that a value belongs to an ordered Merkle tree. Pin the root and depth together.
 
-Supply 8, 12, 16 or 20 siblings of 32 bytes each, starting at the leaf.
+Supply 8, 12, 16 or 20 siblings of 32 bytes each, starting at the leaf. On AVM 13 only depth 8 fits into the 700 units of [one call](#avm-13).
 
 `import "github.com/AlgoNode/tealgo-cryptolab/merkle"` · [Example member.go](../examples/testdata/member.go) · [Details](#cl1--ordered-merkle-membership)
 
@@ -449,9 +453,42 @@ credit when needed. Large arguments can also increase the required fee without
 adding opcode budget. Application fees in this table are amounts used in
 successful transactions. Simulate your own group before setting its fee.
 
+### AVM 13
+
+The hash of two siblings costs 35 units on AVM 13 and 10 on AVM 14. So the same program can fit into one call on a private node with AVM 14 and fail on MainNet.
+
+field31, polynomial, reedsolomon, pqauth and hybrid do not build for AVM 13, because they use instructions of AVM 14. The other eleven do. These calls were simulated under the rules of both versions, each with the same program and arguments and with budget to spare:
+
+| Example | Call | AVM 13 | AVM 14 |
+|---|---|---:|---:|
+| member | first leaf, depth 8 | 515 | 290 |
+| member | last leaf, depth 8 | 523 | 298 |
+| member | first leaf, depth 12 | 715 | 390 |
+| member | last leaf, depth 12 | 727 | 402 |
+| member | first leaf, depth 16 | 914 | 489 |
+| member | last leaf, depth 16 | 930 | 505 |
+| member | first leaf, depth 20 | 1092 | 567 |
+| member | last leaf, depth 20 | 1112 | 587 |
+| set | in the set | 520 | 299 |
+| set | not in the set | 1039 | 592 |
+| gap | gap across the root, depth 8 | 1021 | 595 |
+| gap | gap across the root, depth 12 | 1449 | 823 |
+| gap | gap across the root, depth 16 | 1858 | 1032 |
+| gap | gap across the root, depth 20 | 2278 | 1252 |
+| table | last slot | 1180 | 629 |
+| checkpoint | advance by 16 | 826 | 410 |
+| sample | 16 weights | 595 | 599 |
+| opening | 1,024 bytes | 123 | 114 |
+| auditlog | last of 64 entries | 636 | 465 |
+| derive | 128 bytes | 792 | 516 |
+| lms | RFC 8554 A.2 | 29846 | 15878 |
+
+By its manifest, `reveal` of [draws](../examples/testdata/draws.go) costs at most 1,219 on AVM 13 and 690 on AVM 14. The [lottery page](LOTTERY.md#measured-avm-14-costs) has the figures of the other draw.
+
+**The examples buy budget only where AVM 14 needs it.** For AVM 13 build your contract with `-avm 13`, compare the cost of each method in `manifest.json` with 700, and put [`EnsureBudget`](https://tealgo.dev/docs/language/#opcode-budget) before the work where it is higher. Test it with `tealtest.StartAVM(t, 13)`.
 ### Broken copies
 
-[TestLibrary](../ledger/library_test.go) calls each exported function with raw bytes in
+[TestLibrary](../ledger/library_test.go) calls each exported function on AVM 14 with raw bytes in
 [test contracts](../testdata/library), because the examples take arrays of fixed
 length. It compares the answers with Go. Refused inputs are valid in every other way, with
 hashes and signatures that fit. [mutants.sh](../mutants.sh) then

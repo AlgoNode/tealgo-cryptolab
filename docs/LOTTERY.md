@@ -124,6 +124,11 @@ no extra budget and no unnamed resources. The test then submitted the call.
 | Reveal | 16 | 509 |
 | Forfeit | 16 | 433 |
 
+**On AVM 13, which MainNet runs today, one call is not enough.** By the
+manifest Reveal costs at most 943 units there and Forfeit 845, against 510 and
+433 on AVM 14. Add another call to the group or use
+[`EnsureBudget`](https://tealgo.dev/docs/language/#opcode-budget).
+
 The 16-link bound leaves 191 units at the measured peak. Embedding the
 library in a different router changes costs. Check the target node's cost
 table before relying on these figures.

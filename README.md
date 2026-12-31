@@ -4,7 +4,7 @@ Hash-based and post-quantum building blocks for [TealGo](https://tealgo.dev/) co
 
 **Experimental, not audited.** Do not use it for real money. The changelog of TealGo 0.9 does not cover this repository. A package can change, and you get a change only if you ask for another version.
 
-**It needs AVM 14,** which no public network runs yet. Try it on a private node.
+**Eleven packages build for AVM 13,** which MainNet and TestNet run today. They [cost more there](docs/CRYPTOLAB.md#avm-13), often more than the 700 units of one call. field31, polynomial, reedsolomon, pqauth and hybrid need AVM 14, which no public network runs yet.
 
 ## Packages
 
@@ -60,7 +60,7 @@ func Clear() bool { return true }
 ```
 
 ```sh
-tealgo build -avm 14 -o out members.go
+tealgo build -avm 13 -o out members.go
 ```
 
 - `tealgo get` copies the package, the packages that it needs and the license into the directory `_tealgo` and writes the version and a digest to `tealgo.sum`. Commit both. [All about it](https://tealgo.dev/docs/build/#packages-of-other-repositories).

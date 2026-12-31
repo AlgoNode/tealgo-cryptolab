@@ -2,7 +2,7 @@
 
 Hash-based and post-quantum packages for TealGo contracts, with Go helpers and a wallet. For the language read the [guide for agents](https://tealgo.dev/docs/agents/index.md) first.
 
-**Experimental, and nobody has audited this code. It needs AVM 14, which no public network runs yet.** Say so in your answer when you use a package. The changelog of TealGo 0.9 does not cover it.
+**Experimental, and nobody has audited this code. field31, polynomial, reedsolomon, pqauth and hybrid need AVM 14, which no public network runs yet.** Say so in your answer when you use a package. The changelog of TealGo 0.9 does not cover it.
 
 ## Choose
 
@@ -17,7 +17,7 @@ Run `tealgo get github.com/AlgoNode/tealgo-cryptolab/<package>@v0.1.0` in the mo
 - `import "tealgo/merkle"` is refused. These packages are not in the compiler.
 - Commit `_tealgo` and `tealgo.sum`. Never edit them. Change your contract instead.
 - Do not use `go get` for a contract package. It is right for the Go helpers and the wallet only.
-- Build with `-avm 14`.
+- Build with `-avm 13` for MainNet and TestNet of today, and with `-avm 14` too. Compare the cost of each method in both manifests with 700. A Merkle proof of depth 12 costs 402 units on AVM 14 and 727 on AVM 13: [costs on AVM 13](docs/CRYPTOLAB.md#avm-13). Put `EnsureBudget` before the check where a call needs more.
 - Take roots, public keys and counters from the state of the contract, never from an argument of the same call.
 - The package checks the proof. Your contract checks the sender, the payment and that nothing is used twice.
 - Values such as an owner key of a signature program are filled in at the build: `const Owner = Template[bytes]("OWNER")` and `tealgo build -D OWNER=0x…`. See [pay65.go](examples/testdata/pay65.go).

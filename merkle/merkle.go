@@ -12,7 +12,9 @@ func Leaf(value bytes) bytes {
 }
 
 // Root accepts fixed depths 8, 12, 16 and 20. The caller must pin the depth
-// for its application. Straight-line steps keep a 20-level check under 700.
+// for its application. A whole call that checks a 32-byte value costs up to 523,
+// 727, 930 and 1,112 units on AVM 13 for these depths, and 298, 402, 505 and 587
+// on AVM 14. So AVM 13 needs more than the 700 units of one call from depth 12 on.
 func Root(node bytes, index uint64, path bytes) bytes {
 	Assert(len(node) == 32, "node width")
 	n := len(path)

@@ -3,6 +3,7 @@ module github.com/AlgoNode/tealgo-cryptolab/ledger
 go 1.27.0
 
 require (
+	github.com/AlgoNode/tealgo v0.9.0
 	github.com/AlgoNode/tealgo-cryptolab v0.1.0
 	github.com/AlgoNode/tealgo/tealtest v0.9.0
 	github.com/algorand/go-algorand-sdk/v2 v2.14.0
@@ -10,7 +11,6 @@ require (
 
 require (
 	filippo.io/edwards25519 v1.2.0 // indirect
-	github.com/AlgoNode/tealgo v0.9.0 // indirect
 	github.com/algorand/avm-abi v0.2.0 // indirect
 	github.com/algorand/falcon v0.1.0 // indirect
 	github.com/algorand/go-codec/codec v1.1.10 // indirect
